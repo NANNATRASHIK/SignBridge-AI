@@ -1,134 +1,172 @@
+
 # SignBridge AI 🤟
 
-**An AI-powered sign-language communication and learning platform.**
+### AI-Powered Sign Language Recognition and Communication Platform
 
-SignBridge AI aims to reduce communication barriers between sign-language users and non-signers by combining Computer Vision, Machine Learning, Deep Learning, and modern Generative AI technologies.
+SignBridge AI is an AI-powered platform designed to reduce communication barriers between sign-language users and non-signers.
 
-The platform is designed to recognize selected sign-language gestures, translate them into readable text and speech, and provide an interactive environment for learning and practicing sign language.
+The project aims to recognize sign language through camera input, process sequences of signs into meaningful text, and convert the resulting text into speech.
 
-> 🚧 **Project Status: Under Development**
+Rather than limiting recognition to isolated hand gestures, SignBridge AI aims to progress towards understanding continuous signing and generating meaningful sentences.
 
 ---
 
 ## 🎯 Project Objectives
 
-- Recognize selected sign-language gestures through a webcam.
-- Convert recognized signs into readable text.
-- Convert translated text into speech.
-- Support sign-language learning and practice.
-- Provide an AI-powered assistant for sign-language-related questions.
-- Develop an extensible architecture for future vocabulary expansion.
+- Recognize static and dynamic signs using computer vision.
+- Extract and process relevant hand, body, and facial landmarks.
+- Develop machine-learning and deep-learning models for sign recognition.
+- Process sequences of signs into meaningful phrases and sentences.
+- Convert recognized sign-language content into readable text.
+- Generate speech from translated text using text-to-speech.
+- Evaluate model reliability, generalization, and real-time performance.
 
-## 🧠 Technology Stack
+---
 
-| Category | Technologies |
+## 🧠 Planned Technology Stack
+
+| Area | Technologies |
 |---|---|
-| Programming Language | Python |
-| Computer Vision | OpenCV, MediaPipe, NumPy |
+| Programming | Python |
+| Computer Vision | OpenCV, MediaPipe |
+| Numerical Processing | NumPy |
+| Data Analysis | Pandas, Matplotlib, Seaborn |
 | Machine Learning | Scikit-learn |
 | Deep Learning | PyTorch |
+| Sequence Recognition | LSTM, Transformers |
 | Backend | Django REST Framework |
 | Frontend | React |
 | Database | PostgreSQL |
-| Generative AI | LLMs, RAG |
-| AI Workflows | LangGraph |
-| AI Integration | Model Context Protocol (MCP) |
 | Version Control | Git, GitHub |
 
-*Technologies listed include planned technologies that are still under investigation or implementation.*
+*Technologies are planned or under investigation; not all have been implemented.*
 
-## 🏗️ Planned Architecture
+---
 
-```text
-                 User Interface
-                       |
-                       v
-                Django REST API
-                       |
-                       v
-             Application Orchestration
-                       |
-          +------------+-------------+
-          |            |             |
-          v            v             v
-     Sign          Translation     RAG Knowledge
-  Recognition       & Speech        Assistant
-          |            |             |
-          +------------+-------------+
-                       |
-              Agentic AI Workflows
-                       |
-                 MCP Integration
-                       |
-                       v
-             Database & Model Storage
-```
+## 🏗️ Proposed System Architecture
 
-**Planned application technologies:**
-- Frontend: React
-- Backend: Django REST Framework
-- Database: PostgreSQL
+1. **Camera Input:** Capture signing movements through a webcam.
+2. **Computer Vision:** Detect relevant landmarks and extract visual information.
+3. **Preprocessing:** Prepare landmark and sequence data for recognition.
+4. **Sign Recognition:** Recognize static and dynamic signs using trained models.
+5. **Sequence Processing:** Process recognized signs in context and construct meaningful text.
+6. **Text-to-Speech:** Convert the generated text into spoken output.
+7. **Application Layer:** Provide an accessible interface through a web application.
+
+---
 
 ## 🔬 Core Modules
 
 ### 1. Computer Vision
-- Webcam-based video capture.
-- Hand and relevant body landmark detection.
+- Webcam integration using OpenCV.
+- Hand and relevant body landmark detection using MediaPipe.
 - Landmark extraction and preprocessing.
-- Visual data preparation for recognition models.
 
-### 2. Machine Learning & Deep Learning
-Models to investigate:
-- K-Nearest Neighbors (KNN)
-- Support Vector Machine (SVM)
-- Random Forest
-- Convolutional Neural Networks (CNN)
-- Long Short-Term Memory (LSTM)
-- Transformers
+### 2. Sign Recognition
+- Static sign recognition.
+- Dynamic sign recognition.
+- Investigation of traditional ML and deep-learning approaches.
+- Model comparison and evaluation.
 
-### 3. Translation & Speech
-- Sign-to-text translation.
-- Text-to-speech conversion.
-- Exploration of text-to-sign output using a curated sign library.
+### 3. Sequence Recognition and Translation
+- Processing continuous signing sequences.
+- Recognizing sign order and temporal relationships.
+- Developing towards phrase and sentence-level translation.
+- Converting recognized sequences into readable text.
 
-### 4. RAG Knowledge Assistant
-- Retrieval from verified sign-language resources.
-- Source-grounded answers.
-- Sign-language learning assistance.
+### 4. Speech Generation
+- Text-to-speech integration.
+- Generating spoken output from translated text.
 
-### 5. Agentic AI
-- Guided sign-learning workflows.
-- Interactive practice sessions.
-- Learning progress tracking.
+### 5. Application Development
+- Django REST Framework backend.
+- React frontend.
+- Integration of the recognition pipeline with the application.
 
-### 6. Model Context Protocol (MCP)
-- MCP server development.
-- Exposing recognition and learning capabilities as tools.
-- Integration with compatible AI clients.
+---
 
 ## 🗺️ Development Roadmap
 
-- [x] Initial project scope and requirements
-- [x] Git and GitHub repository setup
-- [ ] Research and project foundation
-- [ ] Computer vision and landmark extraction
-- [ ] Dataset collection and preprocessing
-- [ ] Traditional ML recognition models
-- [ ] Deep learning recognition models
-- [ ] Text and speech integration
-- [ ] RAG knowledge assistant
-- [ ] Agentic AI workflows
-- [ ] MCP server integration
-- [ ] Django REST API and React frontend
-- [ ] Testing and deployment
+- [x] Define project scope and initial requirements.
+- [x] Set up Git and GitHub repository.
+- [ ] Research suitable sign-language datasets.
+- [ ] Build computer vision and landmark extraction pipeline.
+- [ ] Implement static sign recognition.
+- [ ] Implement dynamic sign recognition.
+- [ ] Develop sequence and sentence-level recognition.
+- [ ] Integrate text-to-speech.
+- [ ] Develop the web application.
+- [ ] Test, optimize, and deploy.
 
-*The roadmap will be updated as development progresses.*
+---
 
 ## 📊 Model Evaluation
 
-Recognition models will be evaluated using:
+The project will focus on more than basic classification accuracy.
 
-- Accuracy, Precision, Recall and F1-score.
-- Confusion Matrix and class-wise performance.
-- Recognition latency.
-- Performance under different
+Planned evaluation criteria include:
+
+- Accuracy, precision, recall, and F1-score.
+- Confusion matrix and per-class performance.
+- Recognition latency and real-time performance.
+- Generalization to previously unseen signers.
+- Performance under different lighting and recording conditions.
+- Handling of unknown or unrecognized signs.
+
+---
+
+## 📚 Dataset and Research Considerations
+
+The project will investigate publicly available sign-language datasets before considering custom data collection.
+
+Dataset selection will consider:
+
+- Vocabulary and sign-language suitability.
+- Static and dynamic sign coverage.
+- Signer diversity.
+- Data quality and annotation reliability.
+- Licensing, privacy, and consent.
+
+The initial research direction includes International Sign resources, subject to dataset availability and validation with sign-language communities.
+
+---
+
+## 📁 Project Structure
+
+```text
+SignBridge-AI/
+│
+├── data/             # Dataset storage
+├── docs/             # Project documentation
+├── experiments/     # Model experiments
+├── models/           # Trained model artifacts
+├── notebooks/        # Research and experimentation
+├── research/         # Dataset and technical research
+├── src/              # Main source code
+├── tests/            # Testing
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+## ⚠️ Important Scope Considerations
+
+- Sign languages have their own grammar and linguistic structures.
+- Hand gestures alone may not convey the complete meaning of a sign.
+- Facial expressions, body posture, and movement may be essential.
+- International Sign should not be treated as a universally standardized sign language.
+- Dataset quality and signer diversity are important for reliable recognition.
+
+---
+
+## 🚀 Long-Term Vision
+
+The long-term vision of SignBridge AI is to develop a reliable and accessible sign-language communication platform capable of understanding continuous signing and converting it into meaningful text and speech.
+
+The project will be developed incrementally, beginning with a limited and validated vocabulary and progressing towards more complex sign sequences and sentence-level understanding.
+
+---
+
+**Project Status:** Under Development
